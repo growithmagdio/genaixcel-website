@@ -29,3 +29,13 @@ ffmpeg -i video/hero-film-master-1920.mp4 -vf "fps=8,scale=960:-2"  -c:v libwebp
 If the frame count changes, update `N` in index.html (121 desktop / 81 mobile).
 
 ZEST, CALMERA and LUMA are invented demo brands.
+
+## Other files
+- `genaixcel-3d-site.zip`: the deploy-ready site folder as a single download.
+- `video/concat-list.txt`: join the two clips into the master film:
+  `ffmpeg -f concat -safe 0 -i concat-list.txt -vf "scale=1920:1072,setsar=1" -c:v libx264 -crf 18 -an hero-film-master-1920.mp4`
+
+## ../tools/
+Playwright scripts (expect the site served at http://localhost:8765):
+- `screenshots.py`: desktop and mobile screenshots of every section.
+- `record-preview.py`: records the scroll-through preview video.
