@@ -7,7 +7,9 @@
 <meta name="claude:search" content="A premium, dark, cinematic one-page website for Genaixcel, a prepress and packaging studio in Coimbatore. It opens with a black intro and a glossy 3D drink can that spins and changes flavour colourways as you scroll, like a premium soda brand site. Then scrolling plays a film where a flat carton dieline folds into a finished box and a full packaging range lands on a shelf, followed by a live 3D carton you can fold and spin. It covers services, workflow, a 3D packaging gallery, working packaging tools (preflight checklist, dieline maker, EAN-13 barcode maker) and an enquiry form. Similar to an Apple-style scroll product launch page.">
 <meta name="description" content="Prepress, packaging design, colour management and production support for food and beverage brands. Coimbatore, India.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/three.custom.min.js" as="script">
+<link rel="preload" href="media/label-lime.webp" as="image" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: precise, calm, technical-premium; a studio that sweats the last 0.1 mm.
    IDEA: the page behaves like a press proof on a light table: crop marks, registration targets, a CMYK colour bar.
@@ -28,8 +30,8 @@ p{margin:0}a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 max(5v
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 .crop{position:relative}.crop::before,.crop::after{content:"";position:absolute;width:14px;height:14px;border:0 solid rgba(200,225,255,.35);pointer-events:none}
 .crop::before{top:-8px;left:-8px;border-top-width:1px;border-left-width:1px}.crop::after{bottom:-8px;right:-8px;border-bottom-width:1px;border-right-width:1px}
-body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
-@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+@media(max-width:700px){body::after{display:none}}
 @property --fl{syntax:"<color>";inherits:true;initial-value:#8be04e}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -210,7 +212,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 <section class="band" id="about">
   <div class="wrap">
     <div class="about">
-      <figure class="crop rv" id="inkFig"><img src="media/ink.webp" alt="Cyan, magenta, yellow and black inks flowing over a halftone print sheet with a registration mark" loading="lazy"><figcaption>Colour is a science before it is a feeling</figcaption></figure>
+      <figure class="crop rv" id="inkFig"><img src="media/ink.webp" alt="Cyan, magenta, yellow and black inks flowing over a halftone print sheet with a registration mark" loading="lazy" decoding="async"><figcaption>Colour is a science before it is a feeling</figcaption></figure>
       <div class="rv">
         <span class="tag">About us</span>
         <h2>Craftsmanship meets innovation.</h2>
@@ -453,10 +455,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap fbot"><span>© 2026 Genaixcel. All rights reserved.</span><span class="cbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:#111"></i><i style="background:#00b050"></i></span><a href="#top">Back to top ↑</a></div>
 </footer>
 
-<script src="vendor/lenis.min.js"></script>
-<script src="vendor/three.min.js"></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/three.custom.min.js" defer></script>
 <script>
-{
+addEventListener('DOMContentLoaded',()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOB=matchMedia('(max-width: 768px)').matches;
@@ -486,7 +488,7 @@ const STEPS=[['Structural design','Dieline creation','die','Cutting, creasing an
 $('#track').innerHTML=STEPS.map((s,i)=>`<article class="step${i==6?' last':''}"><svg viewBox="0 0 56 56" style="color:#c6d1de">${IC[s[2]]}</svg><small>Stage ${i+1} of 7 · ${s[1]}</small><h3>${s[0]}</h3><p>${s[3]}</p></article>`).join('');
 
 const GAL=[['chips','Food','Snack & chips bags'],['snack','Food','Folding carton boxes'],['choc','Food','Chocolate & confectionery'],['sauce','Food','Sauce & condiment labels'],['dairy','Food','Dairy cartons'],['tub','Food','Ice cream tub & lid'],['cone','Food','Ice cream cone wrapper'],['coffee','Beverage','Coffee pouches'],['can','Beverage','Beverage cans & sleeves'],['tea','Beverage','Tea box cartons'],['pharma','Pharma','Pharmaceutical packaging'],['care','Personal care','Personal care & cosmetics']];
-$('#ring').innerHTML=GAL.map(g=>`<figure class="gc" data-c="${g[1]}"><img src="media/pack-${g[0]}.webp" alt="${g[2]} 3D packaging render" loading="lazy"><span><em>${g[1]}</em>${g[2]}</span></figure>`).join('');
+$('#ring').innerHTML=GAL.map(g=>`<figure class="gc" data-c="${g[1]}"><img src="media/pack-${g[0]}.webp" alt="${g[2]} 3D packaging render" loading="lazy" decoding="async"><span><em>${g[1]}</em>${g[2]}</span></figure>`).join('');
 const CATS=['All','Food','Beverage','Pharma','Personal care'];
 $('#chips').innerHTML=CATS.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}</button>`).join('');
 
@@ -511,7 +513,7 @@ function sizeCv(){const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*
 sizeCv();addEventListener('resize',sizeCv);
 const order=[...Array(N).keys()];order.sort((a,b)=>(a%8?1:0)-(b%8?1:0));
 let qi=0;function next(){if(qi>=order.length)return;const i=order[qi++];const im=new Image();im.decoding='async';im.onload=()=>{frames[i]=im;loaded++;loadEl.textContent='Loading film '+Math.round(loaded/N*100)+'%';if(loaded===N)loadEl.style.opacity=0;next()};im.onerror=()=>{loaded++;next()};im.src=`media/f/${dir}/${String(i+1).padStart(3,'0')}.webp`}
-for(let k=0;k<5;k++)next();
+let filmStarted=false;function startFilm(){if(filmStarted)return;filmStarted=true;for(let k=0;k<4;k++)next()}
 function nearest(i){for(let d=0;d<N;d++){if(frames[i-d])return i-d;if(frames[i+d])return i+d}return -1}
 let lastOff=-1;function drawFrame(i){const j=nearest(i);const off=Math.round(cur*400);if(j<0||(j===lastI&&off===lastOff))return;lastI=j;lastOff=off;const im=frames[j],W=cv.width,H=cv.height;let s=Math.max(W/im.width,H/im.height)*(MOB?1:1.1);if(MOB&&H>W)s=Math.min(s,(W/im.width)*1.9);const w=im.width*s,h=im.height*s;cx.fillStyle='#05080f';cx.fillRect(0,0,W,H);cx.drawImage(im,(W-w)/2+(MOB&&H>W?0:W*(.045+.2*(1-clamp(cur/.24)))),MOB&&H>W?H*.06:(H-h)/2,w,h)}
 const NAMES=['Concept','Dieline','3D assembly','On the shelf'];
@@ -579,22 +581,22 @@ const t0=performance.now();
 function finishIntro(){if(introDone)return;introDone=true;intro.classList.add('out');if(lenis)lenis.start();setTimeout(()=>intro.classList.add('gone'),1200)}
 if(RM){intro.classList.add('gone');introDone=true;canEnter=1}else{if(lenis)lenis.stop();scrollTo(0,0)}
 setTimeout(finishIntro,5000);
-function introTick(){if(introDone)return;const time=clamp((performance.now()-t0)/1700);const pr=Math.min(time,canReady);introP+=(pr-introP)*.12;inBar.style.transform=`scaleX(${introP})`;inN.textContent=Math.round(introP*100)+'%';if(introP>.985&&time>=1)finishIntro()}
+function introTick(){if(introDone)return;const time=clamp((performance.now()-t0)/1100);const pr=Math.min(time,canReady);introP+=(pr-introP)*.2;inBar.style.transform=`scaleX(${introP})`;inN.textContent=Math.round(introP*100)+'%';if(introP>.9&&time>=1&&canReady>=1)finishIntro()}
 let canReady=0,can3=null,curF=-1;
 function setFlavour(i){if(i===curF)return;curF=i;cstage.style.setProperty('--fl',FL[i].c);giants.forEach((g,k)=>g.classList.toggle('on',k===i));sws.forEach((b,k)=>b.classList.toggle('on',k===i));if(can3)can3.swap(i)}
 sws.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.f;const run=heroEl.offsetHeight-innerHeight;const y=heroEl.offsetTop+run*(i/3+.12);setFlavour(i);lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:RM?'auto':'smooth'})}));
 function initCan(){const host=$('#can3d');if(!window.THREE){host.innerHTML='<img class="canfb" src="media/pack-can.webp" alt="ZEST beverage can render">';canReady=1;return}try{
- const T=THREE,r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;host.appendChild(r.domElement);
+ const T=THREE,r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;host.appendChild(r.domElement);
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,100);cam.position.set(0,.2,16);
  const pm=new T.PMREMGenerator(r),es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(30,32,16),new T.MeshBasicMaterial({color:0x07090d,side:T.BackSide})));
  [[7,22,-10,3,7,3.2],[3,22,10,0,5,1.6],[24,3,0,12,0,1.3],[5,18,2,0,-12,1.1],[2,22,-4,0,-10,.9]].forEach(([w,h,x,y,z,i])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(1,1,1).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)});
  sc.environment=pm.fromScene(es,.03).texture;
  const key=new T.DirectionalLight(0xffffff,1.4);key.position.set(-5,6,7);sc.add(key);
  const rim=new T.PointLight(0x8be04e,70,30);rim.position.set(3.5,2,-4);sc.add(rim);const rim2=new T.PointLight(0x8be04e,40,30);rim2.position.set(-4,-2,-3);sc.add(rim2);
- const L=new T.TextureLoader();let got=0;const tex=FL.map(f=>{const t=L.load('media/label-'+f.l+'.webp',()=>{got++;canReady=got/3});t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();return t});
+ const L=new T.TextureLoader();let got=0;const tex=FL.map((f,i)=>{const t=L.load('media/label-'+f.l+'.webp',()=>{got++;if(i===0)canReady=1});t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();return t});
  const R=1,LH=3.5,can=new T.Group(),tilt=new T.Group();tilt.add(can);sc.add(tilt);
  const bodyMat=new T.MeshPhysicalMaterial({map:tex[0],metalness:.35,roughness:.3,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.1});
- const body=new T.Mesh(new T.CylinderGeometry(R,R,LH,160,1,true),bodyMat);body.rotation.y=Math.PI;can.add(body);
+ const body=new T.Mesh(new T.CylinderGeometry(R,R,LH,MOB?96:128,1,true),bodyMat);body.rotation.y=Math.PI;can.add(body);
  const metal=new T.MeshStandardMaterial({color:0xe3e8ed,metalness:1,roughness:.2,envMapIntensity:1.3});
  const V=a=>a.map(p=>new T.Vector2(p[0],p[1]));const h=LH/2;
  can.add(new T.Mesh(new T.LatheGeometry(V([[R,h-.001],[R,h+.06],[.97,h+.2],[.86,h+.42],[.83,h+.5],[.87,h+.53],[.86,h+.58],[.8,h+.57],[.78,h+.48]]),128),metal));
@@ -627,7 +629,7 @@ function loop(t){requestAnimationFrame(loop);try{
  const dt=Math.min(64,t-last);last=t;if(lenis)lenis.raf(t);introTick();
  const hr=heroEl.getBoundingClientRect();if(hr.bottom>0){const hpz=prog(heroEl);setFlavour(Math.min(2,Math.floor(hpz*3)));hp.forEach((b,i)=>b.style.transform=`scaleX(${clamp(hpz*3-i)})`);if(can3)can3.tick(hpz,t)}
  nav.classList.toggle('solid',scrollY>40);
- const r=film.getBoundingClientRect();if(r.bottom>0){const p=prog(film);cur+=(p-cur)*(RM?1:.12);drawFrame(Math.round(cur*(N-1)));
+ const r=film.getBoundingClientRect();if(!filmStarted&&(r.top<innerHeight*2.2||(introDone&&performance.now()-t0>4500)))startFilm();if(r.bottom>0){const p=prog(film);cur+=(p-cur)*(RM?1:.12);drawFrame(Math.round(cur*(N-1)));
   chaps.forEach(c=>c.classList.toggle('on',cur>=+c.dataset.a&&cur<+c.dataset.b));
   const seg4=[0,.18,.44,.68,1];bars.forEach((b,i)=>b.style.transform=`scaleX(${clamp((cur-seg4[i])/(seg4[i+1]-seg4[i]))})`);
   stepName.textContent=NAMES[cur<.18?0:cur<.44?1:cur<.68?2:3]}
@@ -726,7 +728,7 @@ $('#enq').addEventListener('submit',e=>{e.preventDefault();const n=$('#eName').v
  const body=`Name: ${n}\nEmail: ${m}\nPhone: ${$('#ePhone').value}\nCompany: ${$('#eCo').value}\nService: ${$('#eSvc').value}\n\n${$('#eMsg').value}`;
  const href='mailto:info@genaixcel.com?subject='+encodeURIComponent('Enquiry: '+($('#eSvc').value||'Packaging'))+'&body='+encodeURIComponent(body);
  const ok=$('#eOk');ok.style.display='block';ok.innerHTML=`Thanks, ${esc(n)}. Your enquiry is ready: <a href="${href}">open it in your email app</a>, or send it to info@genaixcel.com.`});
-}
+});
 </script>
 </body>
 </html>
