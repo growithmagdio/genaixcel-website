@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A premium, dark, cinematic one-page website for Genaixcel, a prepress and packaging studio in Coimbatore. It opens with a black intro and a glossy 3D drink can that spins and changes flavour colourways as you scroll, like a premium soda brand site. Then scrolling plays a film where a flat carton dieline folds into a finished box and a full packaging range lands on a shelf, followed by a live 3D carton you can fold and spin. It covers services, workflow, a 3D packaging gallery, working packaging tools (preflight checklist, dieline maker, EAN-13 barcode maker) and an enquiry form. Similar to an Apple-style scroll product launch page.">
 <meta name="description" content="Prepress, packaging design, colour management and production support for food and beverage brands. Coimbatore, India.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{history.scrollRestoration="manual"}catch(e){}scrollTo(0,0);addEventListener("pageshow",()=>scrollTo(0,0));addEventListener("beforeunload",()=>scrollTo(0,0))</script>
 <link rel="preload" href="vendor/three.custom.min.js" as="script">
 <link rel="preload" href="media/label-lime.webp" as="image" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -588,7 +589,8 @@ $('.in-word').innerHTML=[...'GENAIXCEL'].map((c,i)=>`<span style="animation-dela
 let introDone=false,introP=0,canEnter=0;
 const t0=performance.now();
 function finishIntro(){if(introDone)return;introDone=true;intro.classList.add('out');if(lenis)lenis.start();setTimeout(()=>intro.classList.add('gone'),1200)}
-if(RM){intro.classList.add('gone');introDone=true;canEnter=1}else{if(lenis)lenis.stop();scrollTo(0,0)}
+if(lenis)lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);addEventListener('load',()=>{scrollTo(0,0);if(lenis)lenis.scrollTo(0,{immediate:true,force:true})});
+if(RM){intro.classList.add('gone');introDone=true;canEnter=1}else{if(lenis)lenis.stop()}
 setTimeout(finishIntro,5000);
 function introTick(){if(introDone)return;const time=clamp((performance.now()-t0)/1100);const pr=Math.min(time,canReady);introP+=(pr-introP)*.2;inBar.style.transform=`scaleX(${introP})`;inN.textContent=Math.round(introP*100)+'%';if(introP>.9&&time>=1&&canReady>=1)finishIntro()}
 let canReady=0,can3=null,curF=-1;
