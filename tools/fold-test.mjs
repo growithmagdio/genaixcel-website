@@ -1,0 +1,18 @@
+import * as T from 'three';
+const W=2.84,D=1.04,H=3.45,R=Math.PI/2;
+const panel=(w,h)=>{const g=new T.Group();g.add(new T.Mesh(new T.PlaneGeometry(w,h)));return g};
+const box=new T.Group();const front=panel(W,H);box.add(front);
+const hR=new T.Group();hR.position.x=W/2;box.add(hR);const sR=panel(D,H);sR.position.x=D/2;hR.add(sR);
+const hB=new T.Group();hB.position.x=D;hR.add(hB);const bk=panel(W,H);bk.position.x=W/2;hB.add(bk);
+const hG=new T.Group();hG.position.x=W;hB.add(hG);const gl=panel(.36,H*.94);gl.position.set(.18,0,-.02);hG.add(gl);
+const hL=new T.Group();hL.position.x=-W/2;box.add(hL);const sL=panel(D,H);sL.position.x=-D/2;hL.add(sL);
+const hT=new T.Group();hT.position.y=H/2;box.add(hT);const tp=panel(W,D);tp.position.y=D/2;hT.add(tp);
+const hTk=new T.Group();hTk.position.y=D;hT.add(hTk);const tk=panel(W*.96,.34);tk.position.set(0,.17,-.02);hTk.add(tk);
+const dL=new T.Group();dL.position.y=H/2;sL.add(dL);const dl=panel(D*.92,D*.62);dl.position.set(0,D*.31,-.02);dL.add(dl);
+const dR=new T.Group();dR.position.y=H/2;sR.add(dR);const dr=panel(D*.92,D*.62);dr.position.set(0,D*.31,-.02);dR.add(dr);
+hR.rotation.y=R;hL.rotation.y=-R;hB.rotation.y=R;hG.rotation.y=R;dL.rotation.x=-R;dR.rotation.x=-R;hT.rotation.x=-R;hTk.rotation.x=-R;
+box.updateMatrixWorld(true);
+const c=o=>{const v=new T.Vector3();o.getWorldPosition(v);return v.toArray().map(n=>+n.toFixed(3))};
+console.log('sideL  center',c(sL),' glue flap',c(gl));
+console.log('top lid center',c(tp),' dust L',c(dl),' dust R',c(dr));
+console.log('back   center',c(bk),' tuck flap',c(tk));
