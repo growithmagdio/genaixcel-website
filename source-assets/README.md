@@ -10,6 +10,7 @@ All made on Higgsfield (images: GPT Image 2.6, videos: Kling 3.0 pro, 5 s, no so
 | dieline.png | Flat ZEST dieline (start frame of clip 1, 3D carton panel textures) |
 | shelf.png | Full ZEST range on shelf (end frame of clip 2, gallery crops) |
 | ink.png | CMYK ink macro (About section) |
+| label-lime.png, label-mango.png, label-berry.png | Flat can labels wrapped on the 3D can in the hero |
 | chips.png, sauce.png, tub.png, cone.png, pharma.png, care.png | Gallery cards |
 
 ## video/

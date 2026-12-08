@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genaixcel | Prepress & Packaging</title>
-<meta name="claude:search" content="A premium, dark, cinematic one-page website for Genaixcel, a prepress and packaging studio in Coimbatore. Scrolling plays a film where a flat carton dieline folds into a finished box and a full packaging range lands on a shelf, followed by a live 3D carton you can fold and spin. It covers services, workflow, a 3D packaging gallery, working packaging tools (preflight checklist, dieline maker, EAN-13 barcode maker) and an enquiry form. Similar to an Apple-style scroll product launch page.">
+<meta name="claude:search" content="A premium, dark, cinematic one-page website for Genaixcel, a prepress and packaging studio in Coimbatore. It opens with a black intro and a glossy 3D drink can that spins and changes flavour colourways as you scroll, like a premium soda brand site. Then scrolling plays a film where a flat carton dieline folds into a finished box and a full packaging range lands on a shelf, followed by a live 3D carton you can fold and spin. It covers services, workflow, a 3D packaging gallery, working packaging tools (preflight checklist, dieline maker, EAN-13 barcode maker) and an enquiry form. Similar to an Apple-style scroll product launch page.">
 <meta name="description" content="Prepress, packaging design, colour management and production support for food and beverage brands. Coimbatore, India.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: precise, calm, technical-premium; a studio that sweats the last 0.1 mm.
    IDEA: the page behaves like a press proof on a light table: crop marks, registration targets, a CMYK colour bar.
@@ -28,6 +28,10 @@ p{margin:0}a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 max(5v
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 .crop{position:relative}.crop::before,.crop::after{content:"";position:absolute;width:14px;height:14px;border:0 solid rgba(200,225,255,.35);pointer-events:none}
 .crop::before{top:-8px;left:-8px;border-top-width:1px;border-left-width:1px}.crop::after{bottom:-8px;right:-8px;border-bottom-width:1px;border-right-width:1px}
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+@property --fl{syntax:"<color>";inherits:true;initial-value:#8be04e}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -58,6 +62,72 @@ p{margin:0}a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 max(5v
 </header>
 
 <style>
+#intro{position:fixed;inset:0;z-index:200;background:#030405;display:grid;place-items:center;transition:clip-path 1.1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+#intro.out{clip-path:inset(0 0 100% 0)}#intro.gone{display:none}
+.in-mark{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap;justify-content:center;padding:0 6vw}
+.in-word{display:flex;overflow:hidden;font:400 clamp(56px,12vw,188px)/.9 Anton,Impact,sans-serif;letter-spacing:.01em;color:#f2f5f8}
+.in-word span{display:block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.in-mark em{font-size:clamp(22px,3vw,44px);color:#8fa0b5;opacity:0;animation:fadein 1s .9s forwards}
+@keyframes rise{to{transform:none}}@keyframes fadein{to{opacity:1}}
+.in-foot{position:absolute;left:6vw;right:6vw;bottom:7vh;display:flex;align-items:center;gap:20px;font:500 13px Inter;color:#6f7d8f}
+.in-bar{flex:1;height:1px;background:rgba(255,255,255,.12);overflow:hidden}.in-bar b{display:block;height:100%;width:100%;background:#f2f5f8;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.can{height:320vh;position:relative;background:#040507}
+.cstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;transition:--fl .9s var(--ease)}
+.cstage .glow{position:absolute;inset:0;background:radial-gradient(42% 52% at 50% 50%,color-mix(in srgb,var(--fl) 30%,transparent) 0,transparent 70%),radial-gradient(70% 60% at 50% 110%,color-mix(in srgb,var(--fl) 16%,transparent) 0,transparent 70%)}
+.giant{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.giant span{grid-area:1/1;font:400 clamp(90px,17vw,300px)/.85 Anton,Impact,sans-serif;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.16);opacity:0;transform:translateY(12%) scale(.96);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.giant span.on{opacity:1;transform:none}
+.can3d{position:absolute;inset:0}.can3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
+.canfb{position:absolute;left:50%;top:50%;height:62vh;transform:translate(-50%,-50%);border-radius:24px;opacity:.9}
+.hcopy{position:absolute;z-index:3;left:max(5vw,16px);top:50%;transform:translateY(-46%);width:min(470px,34vw)}
+.hcopy h1{font:400 clamp(40px,4.6vw,76px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.hcopy h1 .serif{font-size:1.12em;color:var(--fl);transition:color .9s}
+.hcopy p{color:#b9c4d2;font-size:16.5px;margin-top:20px;max-width:40ch}
+.pick{position:absolute;z-index:3;right:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(270px,22vw);display:grid;gap:16px}
+.pick small{font:400 26px/1.1 "Instrument Serif",Georgia,serif;font-style:italic;color:#e8edf3}
+.sw{display:grid;gap:8px}
+.sw button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#c9d3df;font:500 14.5px Inter;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.sw button i{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0,transparent 40%),var(--c);box-shadow:0 0 0 0 var(--c);transition:box-shadow .4s}
+.sw button.on{background:rgba(255,255,255,.08);border-color:color-mix(in srgb,var(--fl) 60%,transparent);color:#fff}
+.sw button.on i{box-shadow:0 0 22px 2px var(--c)}
+.pick p{font-size:14px;color:#8f9cad}
+.hstats{position:absolute;z-index:3;left:max(5vw,16px);bottom:30px;display:flex;gap:clamp(20px,4vw,56px)}
+.hstats b{display:block;font:400 clamp(30px,2.8vw,44px)/1 Anton,Impact,sans-serif}.hstats span{font-size:13px;color:#8f9cad}
+.hnote{position:absolute;z-index:3;right:max(5vw,16px);bottom:34px;font-size:12.5px;color:#6f7d8f}
+.hprog{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:8px}
+.hprog i{width:34px;height:3px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}.hprog i b{position:absolute;inset:0;background:var(--fl);transform:scaleX(0);transform-origin:left}
+@media(max-width:980px){.hcopy{width:min(420px,40vw)}.pick{width:min(230px,26vw)}}
+@media(max-width:820px){.can3d{bottom:44%}.giant{bottom:40%}.giant span{font-size:24vw}.hcopy{top:auto;bottom:150px;transform:none;width:auto;right:max(5vw,16px)}.hcopy h1{font-size:clamp(34px,9vw,52px)}.hcopy p,.hcopy .pill{display:none}.hcopy .ctas{margin-top:18px}
+.pick{top:auto;bottom:62px;right:max(5vw,16px);left:max(5vw,16px);transform:none;width:auto;gap:8px}.pick small,.pick p{display:none}.sw{grid-template-columns:repeat(3,1fr)}.sw button{padding:0 10px 0 6px;font-size:13px;gap:8px}.sw button i{width:26px;height:26px;flex:none}
+.hstats{display:none}.hnote{bottom:30px;left:max(5vw,16px);right:auto}.hprog{left:auto;right:max(5vw,16px);transform:none}}
+</style>
+<div id="intro" aria-hidden="true">
+  <div class="in-mark"><span class="in-word">GENAIXCEL</span><em class="serif">prepress &amp; packaging</em></div>
+  <div class="in-foot"><span>Coimbatore, India</span><div class="in-bar"><b id="inBar"></b></div><span id="inN">0%</span></div>
+</div>
+<section class="can" id="top" aria-label="Genaixcel: 3D can in three colourways">
+  <div class="cstage" id="cstage" style="--fl:#8be04e">
+    <div class="glow"></div>
+    <div class="giant" aria-hidden="true"><span class="on">LIME MINT</span><span>MANGO CHILLI</span><span>WILD BERRY</span></div>
+    <div class="can3d" id="can3d"></div>
+    <div class="hcopy">
+      <span class="pill"><i></i>Prepress · Packaging artwork · Print solutions</span>
+      <h1>Where precision meets <span class="serif">packaging</span> innovation.</h1>
+      <p>From concept to shelf, Genaixcel delivers world-class prepress, colour management and packaging for food and beverage brands, now with AI-powered design tools.</p>
+      <div class="ctas"><a class="btn pri" href="#services">Explore services</a><a class="btn" href="#tools">Try AI tools</a></div>
+    </div>
+    <div class="pick">
+      <small>Which flavour would you pick?</small>
+      <div class="sw" role="group" aria-label="Choose a colourway"><button class="on" data-f="0" style="--c:#8be04e"><i></i>Lime mint</button><button data-f="1" style="--c:#ff8a1f"><i></i>Mango chilli</button><button data-f="2" style="--c:#e83e9b"><i></i>Wild berry</button></div>
+      <p>One can, three colourways. Every spot colour separated, proofed and matched from press to shelf.</p>
+    </div>
+    <div class="hstats"><div><b>700+</b><span>Brands served</span></div><div><b>17+</b><span>Years experience</span></div><div><b>3+</b><span>Countries shipped to</span></div></div>
+    <div class="hprog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <span class="hnote">3D concept render · ZEST is a demo brand</span>
+  </div>
+</section>
+
+<style>
 .film{height:460vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05080f url(media/dieline.webp) center/cover no-repeat}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -81,15 +151,14 @@ p{margin:0}a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 max(5v
 .cue svg{animation:bob 1.8s var(--ease) infinite}@keyframes bob{50%{transform:translateY(4px)}}
 @media(max-width:700px){.stage::after{background:linear-gradient(0deg,rgba(6,10,19,.97) 0,rgba(6,10,19,.75) 45%,rgba(6,10,19,.1) 75%)}.chap{top:auto;bottom:84px;transform:none}.cue{display:none}}
 </style>
-<section class="film" id="top" aria-label="Genaixcel film: from dieline to shelf">
+<section class="film" id="film" aria-label="Genaixcel film: from dieline to shelf">
   <div class="stage" id="stage">
     <canvas id="filmCanvas" aria-hidden="true"></canvas>
     <div class="load" id="load">Loading film 0%</div>
     <div class="chap on" data-a="0" data-b=".16">
-      <span class="pill"><i></i>Prepress · Packaging artwork · Print solutions</span>
-      <h1>Where precision meets packaging innovation.</h1>
-      <p>From concept to shelf, Genaixcel delivers world-class prepress, colour management and packaging for food and beverage brands, now with AI-powered design tools.</p>
-      <div class="ctas"><a class="btn pri" href="#services">Explore services</a><a class="btn" href="#tools">Try AI tools</a></div>
+      <span class="tag">From concept to shelf</span>
+      <h2>Watch a pack get <span class="serif">made.</span></h2>
+      <p>Scroll and a ZEST carton folds from a flat dieline into a finished, shelf-ready range: the same journey every Genaixcel project takes.</p>
     </div>
     <div class="chap" data-a=".2" data-b=".42">
       <span class="tag">Structural design · dieline creation</span>
@@ -436,7 +505,7 @@ $$('.rv').forEach(el=>io.observe(el));
 function count(el){const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'';if(RM){el.textContent=n.toFixed(d)+s;return}const t0=performance.now();const f=t=>{const k=clamp((t-t0)/1600);el.textContent=(n*(1-Math.pow(1-k,3))).toFixed(d)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 /* ---------- hero film scrub ---------- */
-const film=$('#top'),cv=$('#filmCanvas'),cx=cv.getContext('2d'),chaps=$$('.chap'),bars=$$('#steps b'),stepName=$('#stepName'),loadEl=$('#load');
+const film=$('#film'),cv=$('#filmCanvas'),cx=cv.getContext('2d'),chaps=$$('.chap'),bars=$$('#steps b'),stepName=$('#stepName'),loadEl=$('#load');
 const N=MOB?81:121,dir=MOB?'m':'d',frames=new Array(N);let loaded=0,cur=0,lastI=-1;
 function sizeCv(){const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;lastI=-1}
 sizeCv();addEventListener('resize',sizeCv);
@@ -500,10 +569,63 @@ rw.addEventListener('pointerdown',e=>{if(MOB)return;gd=true;gx=e.clientX});addEv
 addEventListener('pointermove',e=>{if(!gd)return;angT+=(e.clientX-gx)*.25;gx=e.clientX});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.c;let first=-1;cards.forEach((card,i)=>{const hit=c==='All'||card.dataset.c===c;card.classList.toggle('dim',!hit);if(hit&&first<0)first=i});if(first>=0&&c!=='All'){angT=-first*STEP;if(MOB)cards[first].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}});
 
+
+/* ---------- intro + 3D can hero ---------- */
+const FL=[{c:'#8be04e',l:'lime'},{c:'#ff8a1f',l:'mango'},{c:'#e83e9b',l:'berry'}];
+const intro=$('#intro'),inBar=$('#inBar'),inN=$('#inN'),cstage=$('#cstage'),heroEl=$('#top'),giants=$$('.giant span'),sws=$$('.sw button'),hp=$$('.hprog b');
+$('.in-word').innerHTML=[...'GENAIXCEL'].map((c,i)=>`<span style="animation-delay:${.05*i}s">${c}</span>`).join('');
+let introDone=false,introP=0,canEnter=0;
+const t0=performance.now();
+function finishIntro(){if(introDone)return;introDone=true;intro.classList.add('out');if(lenis)lenis.start();setTimeout(()=>intro.classList.add('gone'),1200)}
+if(RM){intro.classList.add('gone');introDone=true;canEnter=1}else{if(lenis)lenis.stop();scrollTo(0,0)}
+setTimeout(finishIntro,5000);
+function introTick(){if(introDone)return;const time=clamp((performance.now()-t0)/1700);const pr=Math.min(time,canReady);introP+=(pr-introP)*.12;inBar.style.transform=`scaleX(${introP})`;inN.textContent=Math.round(introP*100)+'%';if(introP>.985&&time>=1)finishIntro()}
+let canReady=0,can3=null,curF=-1;
+function setFlavour(i){if(i===curF)return;curF=i;cstage.style.setProperty('--fl',FL[i].c);giants.forEach((g,k)=>g.classList.toggle('on',k===i));sws.forEach((b,k)=>b.classList.toggle('on',k===i));if(can3)can3.swap(i)}
+sws.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.f;const run=heroEl.offsetHeight-innerHeight;const y=heroEl.offsetTop+run*(i/3+.12);setFlavour(i);lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:RM?'auto':'smooth'})}));
+function initCan(){const host=$('#can3d');if(!window.THREE){host.innerHTML='<img class="canfb" src="media/pack-can.webp" alt="ZEST beverage can render">';canReady=1;return}try{
+ const T=THREE,r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;host.appendChild(r.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,100);cam.position.set(0,.2,16);
+ const pm=new T.PMREMGenerator(r),es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(30,32,16),new T.MeshBasicMaterial({color:0x07090d,side:T.BackSide})));
+ [[7,22,-10,3,7,3.2],[3,22,10,0,5,1.6],[24,3,0,12,0,1.3],[5,18,2,0,-12,1.1],[2,22,-4,0,-10,.9]].forEach(([w,h,x,y,z,i])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(1,1,1).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)});
+ sc.environment=pm.fromScene(es,.03).texture;
+ const key=new T.DirectionalLight(0xffffff,1.4);key.position.set(-5,6,7);sc.add(key);
+ const rim=new T.PointLight(0x8be04e,70,30);rim.position.set(3.5,2,-4);sc.add(rim);const rim2=new T.PointLight(0x8be04e,40,30);rim2.position.set(-4,-2,-3);sc.add(rim2);
+ const L=new T.TextureLoader();let got=0;const tex=FL.map(f=>{const t=L.load('media/label-'+f.l+'.webp',()=>{got++;canReady=got/3});t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();return t});
+ const R=1,LH=3.5,can=new T.Group(),tilt=new T.Group();tilt.add(can);sc.add(tilt);
+ const bodyMat=new T.MeshPhysicalMaterial({map:tex[0],metalness:.35,roughness:.3,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.1});
+ const body=new T.Mesh(new T.CylinderGeometry(R,R,LH,160,1,true),bodyMat);body.rotation.y=Math.PI;can.add(body);
+ const metal=new T.MeshStandardMaterial({color:0xe3e8ed,metalness:1,roughness:.2,envMapIntensity:1.3});
+ const V=a=>a.map(p=>new T.Vector2(p[0],p[1]));const h=LH/2;
+ can.add(new T.Mesh(new T.LatheGeometry(V([[R,h-.001],[R,h+.06],[.97,h+.2],[.86,h+.42],[.83,h+.5],[.87,h+.53],[.86,h+.58],[.8,h+.57],[.78,h+.48]]),128),metal));
+ const lid=new T.Mesh(new T.CircleGeometry(.78,96),new T.MeshStandardMaterial({color:0xcfd6dc,metalness:1,roughness:.32}));lid.rotation.x=-Math.PI/2;lid.position.y=h+.48;can.add(lid);
+ const tabS=new T.Shape();tabS.absarc(0,.14,.17,0,Math.PI,false);tabS.absarc(0,-.14,.17,Math.PI,Math.PI*2,false);const hole=new T.Path();hole.absarc(0,-.12,.08,0,Math.PI*2,true);tabS.holes.push(hole);
+ const tab=new T.Mesh(new T.ExtrudeGeometry(tabS,{depth:.025,bevelEnabled:false}),metal);tab.rotation.x=-Math.PI/2;tab.position.set(0,h+.5,.16);can.add(tab);
+ can.add(new T.Mesh(new T.LatheGeometry(V([[.62,-h-.24],[.74,-h-.3],[.93,-h-.2],[R,-h-.06],[R,-h+.001]]),128),metal));
+ const dot=document.createElement('canvas');dot.width=dot.height=64;const dg=dot.getContext('2d'),gr=dg.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');dg.fillStyle=gr;dg.fillRect(0,0,64,64);
+ const NB=170,pos=new Float32Array(NB*3),spd=new Float32Array(NB);for(let i=0;i<NB;i++){const a=Math.random()*Math.PI*2,rr=1.5+Math.random()*3.2;pos[i*3]=Math.cos(a)*rr;pos[i*3+1]=(Math.random()-.5)*8;pos[i*3+2]=Math.sin(a)*rr-1;spd[i]=.004+Math.random()*.012}
+ const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(pos,3));const bm=new T.PointsMaterial({size:.13,map:new T.CanvasTexture(dot),transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0x8be04e,opacity:.8});sc.add(new T.Points(bg,bm));
+ const halo=new T.Mesh(new T.PlaneGeometry(6,1.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(dot),transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0x8be04e,opacity:.55}));halo.rotation.x=-Math.PI/2;halo.position.y=-h-.9;sc.add(halo);
+ let drag=false,lx=0,dRot=0,vel=0,spinKick=0,kAcc=0,pend=-1,swapAt=0;const col=new T.Color(0x8be04e),tgt=new T.Color(0x8be04e);
+ const cv=r.domElement;cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;vel=(e.clientX-lx)*.008;dRot+=vel;lx=e.clientX});const up=()=>drag=false;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ function size(){const w=host.clientWidth,hh=host.clientHeight;r.setSize(w,hh,false);cam.aspect=w/hh;cam.position.z=w/hh<.8?19:16;cam.updateProjectionMatrix()}new ResizeObserver(size).observe(host);size();
+ can3={swap(i){pend=i;swapAt=performance.now()+260;spinKick+=Math.PI*2;tgt.set(FL[i].c)},
+  tick(p,t){if(pend>=0&&t>=swapAt){bodyMat.map=tex[pend];bodyMat.needsUpdate=true;pend=-1}
+   if(!drag){vel*=.95;dRot+=vel}const kick=spinKick*.06;spinKick-=kick;
+   canEnter+=((introDone?1:0)-canEnter)*.05;const e=1-Math.pow(1-canEnter,3);
+   kAcc+=kick;can.rotation.y=p*Math.PI*3+t*.00025+dRot+kAcc;
+   tilt.rotation.z=-.16+Math.sin(t*.0008)*.04;tilt.rotation.x=.1+(1-e)*.6;tilt.position.y=Math.sin(t*.0011)*.12-(1-e)*2.5+.15;tilt.scale.setScalar(.8+.2*e);
+   col.lerp(tgt,.06);rim.color.copy(col);rim2.color.copy(col);bm.color.copy(col);halo.material.color.copy(col);
+   for(let i=0;i<NB;i++){pos[i*3+1]+=spd[i];if(pos[i*3+1]>4)pos[i*3+1]=-4}bg.attributes.position.needsUpdate=true;bm.opacity=.8*e;
+   r.render(sc,cam)}};
+}catch(err){host.innerHTML='<img class="canfb" src="media/pack-can.webp" alt="ZEST beverage can render">';canReady=1;can3=null}}
+initCan();setFlavour(0);
+
 /* ---------- main loop ---------- */
 const wf=$('#workflow'),track=$('#track'),ruleB=$('#ruleB'),bEl=$('#build');let last=performance.now();
 function loop(t){requestAnimationFrame(loop);try{
- const dt=Math.min(64,t-last);last=t;if(lenis)lenis.raf(t);
+ const dt=Math.min(64,t-last);last=t;if(lenis)lenis.raf(t);introTick();
+ const hr=heroEl.getBoundingClientRect();if(hr.bottom>0){const hpz=prog(heroEl);setFlavour(Math.min(2,Math.floor(hpz*3)));hp.forEach((b,i)=>b.style.transform=`scaleX(${clamp(hpz*3-i)})`);if(can3)can3.tick(hpz,t)}
  nav.classList.toggle('solid',scrollY>40);
  const r=film.getBoundingClientRect();if(r.bottom>0){const p=prog(film);cur+=(p-cur)*(RM?1:.12);drawFrame(Math.round(cur*(N-1)));
   chaps.forEach(c=>c.classList.toggle('on',cur>=+c.dataset.a&&cur<+c.dataset.b));
