@@ -252,12 +252,12 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .modes{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .modes button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font:500 14px Inter;cursor:pointer}
 .modes button.on{background:rgba(34,199,194,.14);color:var(--ink);border-color:rgba(34,199,194,.5)}
-.three{position:relative;height:min(76vh,680px)}
+.three{position:relative;height:min(76vh,680px);height:min(76svh,680px)}
 .three canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
 .three canvas:active{cursor:grabbing}
 .spec{position:absolute;right:8px;bottom:8px;font-size:12.5px;color:var(--mut);display:flex;gap:14px}
 .spec b{color:var(--ink);font-weight:500}
-@media(max-width:860px){.bstage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:88px}.bcopy .bt{min-height:170px}.three{height:52vh}}
+@media(max-width:860px){.bstage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:88px}.bcopy .bt{min-height:170px}.three{height:52vh;height:52svh}}
 </style>
 <section class="build" id="build" aria-label="Live 3D carton">
   <div class="bstage">
@@ -517,7 +517,8 @@ function count(el){const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||''
 /* ---------- hero film scrub ---------- */
 const film=$('#film'),cv=$('#filmCanvas'),cx=cv.getContext('2d'),chaps=$$('.chap'),bars=$$('#steps b'),stepName=$('#stepName'),loadEl=$('#load');
 const N=MOB?81:121,dir=MOB?'m':'d',frames=new Array(N);let loaded=0,cur=0,lastI=-1;
-function sizeCv(){const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;lastI=-1}
+const barOnly=(o,w,h)=>o.w===w&&Math.abs(o.h-h)<160&&o.h>0;
+const cvSz={w:0,h:0};function sizeCv(){const st=$('#stage'),w=st.clientWidth,h=st.clientHeight;if(barOnly(cvSz,w,h))return;cvSz.w=w;cvSz.h=h;const dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;lastI=-1}
 sizeCv();addEventListener('resize',sizeCv);
 const order=[...Array(N).keys()];order.sort((a,b)=>(a%8?1:0)-(b%8?1:0));
 let qi=0;function next(){if(qi>=order.length)return;const i=order[qi++];const im=new Image();im.decoding='async';im.onload=()=>{frames[i]=im;loaded++;loadEl.textContent='Loading film '+Math.round(loaded/N*100)+'%';if(loaded===N)loadEl.style.opacity=0;next()};im.onerror=()=>{loaded++;next()};im.src=`media/f/${dir}/${String(i+1).padStart(3,'0')}.webp`}
@@ -531,12 +532,12 @@ const NAMES=['Concept','Dieline','3D assembly','On the shelf'];
 /* ---------- three.js carton ---------- */
 const host=$('#three');let three=null;
 function initThree(){if(!window.THREE)return;try{
- const T=THREE,r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;host.prepend(r.domElement);
+ const T=THREE,r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;host.prepend(r.domElement);
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.4,13);
  sc.add(new T.HemisphereLight(0xbfd8ff,0x0a1220,.9));const key=new T.DirectionalLight(0xffffff,2.4);key.position.set(-5,7,6);sc.add(key);const rim=new T.PointLight(0x22c7c2,60,30);rim.position.set(4,2,-5);sc.add(rim);const fill=new T.PointLight(0x2f7cf6,25,30);fill.position.set(5,-3,6);sc.add(fill);
  const L=new T.TextureLoader(),tex=n=>{const t=L.load('media/tex-'+n+'.webp');t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
- const W=2.84,D=1.04,H=3.45,board=new T.MeshStandardMaterial({color:0xe8e2d4,roughness:.9,side:T.BackSide});
- const edgeMat=new T.LineBasicMaterial({color:0x22c7c2,transparent:true,opacity:1});
+ const W=2.84,D=1.04,H=3.45,board=new T.MeshStandardMaterial({color:0xe8e2d4,roughness:.9,side:T.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ const edgeMat=new T.LineBasicMaterial({color:0x22c7c2,transparent:true,opacity:1,depthWrite:false});
  function panel(w,h,map,color){const g=new T.Group(),geo=new T.PlaneGeometry(w,h);const m=new T.MeshStandardMaterial({map:map||null,color:map?0xffffff:color,roughness:.42,metalness:.05,side:T.FrontSide});g.add(new T.Mesh(geo,m));g.add(new T.Mesh(geo,board));const e=new T.LineSegments(new T.EdgesGeometry(geo),edgeMat);e.position.z=.002;g.add(e);return g}
  const root=new T.Group();sc.add(root);const box=new T.Group();root.add(box);
  const front=panel(W,H,tex('front'));box.add(front);
@@ -550,7 +551,8 @@ function initThree(){if(!window.THREE)return;try{
  const flapGeo=(w,h)=>panel(w,h,null,0x18b6b1);
  const dL=new T.Group();dL.position.y=H/2;sL.add(dL);const dl=flapGeo(D*.92,D*.62);dl.position.y=D*.31;dL.add(dl);
  const dR=new T.Group();dR.position.y=H/2;sR.add(dR);const dr=flapGeo(D*.92,D*.62);dr.position.y=D*.31;dR.add(dr);
- const shadow=new T.Mesh(new T.CircleGeometry(3.2,48),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-H/2-.02;root.add(shadow);
+ const sc2=document.createElement('canvas');sc2.width=sc2.height=128;const sg=sc2.getContext('2d'),sgr=sg.createRadialGradient(64,64,4,64,64,62);sgr.addColorStop(0,'rgba(0,0,0,.55)');sgr.addColorStop(.6,'rgba(0,0,0,.2)');sgr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=sgr;sg.fillRect(0,0,128,128);
+ const shadow=new T.Mesh(new T.PlaneGeometry(6.4,6.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc2),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-H/2-.02;root.add(shadow);
  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(p,a,b)=>ease(clamp((p-a)/(b-a))),R=Math.PI/2;
  let rotY=0,velY=0,drag=false,lx=0,fold=0,foldT=0,mode=0;
  function setFold(f){hR.rotation.y=R*seg(f,0,.35);hL.rotation.y=-R*seg(f,0,.35);hB.rotation.y=R*seg(f,.15,.5);hG.rotation.y=R*seg(f,.35,.6);dL.rotation.x=-R*seg(f,.5,.65);dR.rotation.x=-R*seg(f,.5,.65);hT.rotation.x=-R*seg(f,.62,.85);hTk.rotation.x=-R*seg(f,.8,.95);hBt.rotation.x=R*seg(f,.55,.8);edgeMat.opacity=1-seg(f,.6,1);
@@ -559,7 +561,7 @@ function initThree(){if(!window.THREE)return;try{
  cvs.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cvs.setPointerCapture(e.pointerId)});
  cvs.addEventListener('pointermove',e=>{if(!drag)return;velY=(e.clientX-lx)*.006;rotY+=velY;lx=e.clientX});
  cvs.addEventListener('pointerup',()=>drag=false);cvs.addEventListener('pointercancel',()=>drag=false);
- function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const sz={w:0,h:0};function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h||barOnly(sz,w,h))return;sz.w=w;sz.h=h;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
  new ResizeObserver(size).observe(host);size();
  let manual=null;$$('.modes button').forEach(b=>b.addEventListener('click',()=>{manual=+b.dataset.m;const tgt=[0,.62,.95][manual];const el=$('#build');const run=el.offsetHeight-innerHeight;const y=el.offsetTop+run*tgt;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:RM?'auto':'smooth'})}));
  three={tick(p,dt){foldT=clamp(p/.62);fold+=(foldT-fold)*.12;setFold(fold);
@@ -621,7 +623,7 @@ function initCan(){const host=$('#can3d');if(!window.THREE){host.innerHTML='<img
  const halo=new T.Mesh(new T.PlaneGeometry(6,1.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(dot),transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0x8be04e,opacity:.55}));halo.rotation.x=-Math.PI/2;halo.position.y=-h-.9;sc.add(halo);
  let drag=false,lx=0,dRot=0,vel=0,spinKick=0,kAcc=0,pend=-1,swapAt=0;const col=new T.Color(0x8be04e),tgt=new T.Color(0x8be04e);
  const cv=r.domElement;cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;vel=(e.clientX-lx)*.008;dRot+=vel;lx=e.clientX});const up=()=>drag=false;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
- function size(){const w=host.clientWidth,hh=host.clientHeight;r.setSize(w,hh,false);cam.aspect=w/hh;cam.position.z=w/hh<.8?19:16;cam.updateProjectionMatrix()}new ResizeObserver(size).observe(host);size();
+ const sz={w:0,h:0};function size(){const w=host.clientWidth,hh=host.clientHeight;if(!w||!hh||barOnly(sz,w,hh))return;sz.w=w;sz.h=hh;r.setSize(w,hh,false);cam.aspect=w/hh;cam.position.z=w/hh<.8?19:16;cam.updateProjectionMatrix()}new ResizeObserver(size).observe(host);size();
  can3={swap(i){pend=i;swapAt=performance.now()+260;spinKick+=Math.PI*2;tgt.set(FL[i].c)},
   tick(p,t){if(pend>=0&&t>=swapAt){bodyMat.map=tex[pend];bodyMat.needsUpdate=true;pend=-1}
    if(!drag){vel*=.95;dRot+=vel}const kick=spinKick*.06;spinKick-=kick;
