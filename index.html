@@ -133,12 +133,16 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .film{height:460vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05080f url(media/dieline.webp) center/cover no-repeat}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,15,.94) 0,rgba(5,8,15,.78) 30%,rgba(5,8,15,.25) 52%,rgba(5,8,15,0) 66%),linear-gradient(0deg,rgba(6,10,19,1) 0,rgba(6,10,19,0) 22%);pointer-events:none}
-.chap{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:min(640px,88vw);opacity:0;transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
-.chap.on{opacity:1;pointer-events:auto}
-.chap h1{font-size:clamp(40px,5.2vw,76px);letter-spacing:-.035em}
-.chap h2{font-size:clamp(32px,4.4vw,56px)}
-.chap p{color:#c3cfdd;font-size:clamp(16px,1.3vw,18px);margin-top:20px;max-width:46ch}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,10,.97) 0,rgba(4,6,10,.88) 28%,rgba(4,6,10,.45) 46%,rgba(4,6,10,0) 62%),linear-gradient(0deg,rgba(6,10,19,1) 0,rgba(6,10,19,0) 24%),linear-gradient(180deg,rgba(4,6,10,.7) 0,rgba(4,6,10,0) 18%);pointer-events:none}
+.chap{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(calc(-50% + 26px));max-width:min(600px,88vw);opacity:0;filter:blur(8px);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease);pointer-events:none}
+.chap.on{opacity:1;filter:none;transform:translateY(-50%);pointer-events:auto}
+.chap::before{content:"";position:absolute;inset:-18% -30% -18% -45%;z-index:-1;background:radial-gradient(closest-side,rgba(4,6,10,.8),rgba(4,6,10,0));pointer-events:none}
+.chap h2{font:400 clamp(42px,5.2vw,86px)/.94 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.chap h2 .serif{font-size:1.1em;color:var(--teal)}
+.chap p{color:#cdd6e1;font-size:clamp(16px,1.25vw,18px);line-height:1.65;margin-top:22px;max-width:44ch}
+.chap .tag{display:flex;align-items:center;gap:12px;font-size:14px;margin-bottom:20px}.chap .tag::before{content:"";width:32px;height:1px;background:currentColor}
+.cstats{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.cstats b{display:block;font:400 clamp(28px,2.6vw,40px)/1 Anton,Impact,sans-serif}.cstats span{font-size:13px;color:#93a0b2}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut);margin-bottom:22px;background:rgba(6,10,19,.5)}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -151,7 +155,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .load{position:absolute;z-index:4;right:max(5vw,16px);top:92px;font-size:13px;color:var(--mut);transition:opacity .6s}
 .cue{margin-left:auto;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
 .cue svg{animation:bob 1.8s var(--ease) infinite}@keyframes bob{50%{transform:translateY(4px)}}
-@media(max-width:700px){.stage::after{background:linear-gradient(0deg,rgba(6,10,19,.97) 0,rgba(6,10,19,.75) 45%,rgba(6,10,19,.1) 75%)}.chap{top:auto;bottom:84px;transform:none}.cue{display:none}}
+@media(max-width:700px){.stage::after{background:linear-gradient(0deg,rgba(6,10,19,.97) 0,rgba(6,10,19,.75) 45%,rgba(6,10,19,.1) 75%)}.chap{top:auto;bottom:84px;transform:translateY(26px)}.chap.on{transform:none}.chap h2{font-size:clamp(34px,9.5vw,50px)}.cstats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 18px;margin-top:18px;padding-top:16px}.cstats b{font-size:24px}.cstats span{font-size:11px}.chap.last p{display:none}.cue{display:none}}
 </style>
 <section class="film" id="film" aria-label="Genaixcel film: from dieline to shelf">
   <div class="stage" id="stage">
@@ -163,19 +167,20 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
       <p>Scroll and a ZEST carton folds from a flat dieline into a finished, shelf-ready range: the same journey every Genaixcel project takes.</p>
     </div>
     <div class="chap" data-a=".2" data-b=".42">
-      <span class="tag">Structural design · dieline creation</span>
-      <h2>Every pack starts as a flat sheet.</h2>
+      <span class="tag">Stage 1 · Structural design and dieline</span>
+      <h2>Every pack starts as a <span class="serif">flat sheet.</span></h2>
       <p>Cut lines, creases, tuck flaps and glue flap engineered in CAD and validated before a single plate is made.</p>
     </div>
     <div class="chap" data-a=".46" data-b=".64">
-      <span class="tag">Structural mockup · 3D assembly</span>
-      <h2>Folded exactly the way the line will fold it.</h2>
+      <span class="tag">Stage 2 · Structural mockup and 3D assembly</span>
+      <h2>Folded the way the <span class="serif">line</span> will fold it.</h2>
       <p>We assemble every structure in 3D, so artwork wraps the right panels and every claim lands where the shopper looks.</p>
     </div>
-    <div class="chap" data-a=".72" data-b="1.01">
-      <span class="tag">Finished packaging · on the shelf</span>
-      <h2>Then it has to win the shelf.</h2>
-      <p>700+ brands served over 17+ years, shipped to 3+ countries, with 99.8% colour accuracy from proof to press.</p>
+    <div class="chap last" data-a=".72" data-b="1.01">
+      <span class="tag">Stage 3 · Finished packaging, on the shelf</span>
+      <h2>Then it has to win the <span class="serif">shelf.</span></h2>
+      <p>Colour that matches from proof to press, structures that run clean on the line, and packs that get picked.</p>
+      <div class="cstats"><div><b>700+</b><span>Brands served</span></div><div><b>17+</b><span>Years experience</span></div><div><b>3+</b><span>Countries shipped to</span></div><div><b>99.8%</b><span>Colour accuracy</span></div></div>
       <div class="ctas"><a class="btn pri" href="#contact">Start a project</a></div>
     </div>
     <div class="hud">
@@ -513,9 +518,11 @@ function sizeCv(){const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*
 sizeCv();addEventListener('resize',sizeCv);
 const order=[...Array(N).keys()];order.sort((a,b)=>(a%8?1:0)-(b%8?1:0));
 let qi=0;function next(){if(qi>=order.length)return;const i=order[qi++];const im=new Image();im.decoding='async';im.onload=()=>{frames[i]=im;loaded++;loadEl.textContent='Loading film '+Math.round(loaded/N*100)+'%';if(loaded===N)loadEl.style.opacity=0;next()};im.onerror=()=>{loaded++;next()};im.src=`media/f/${dir}/${String(i+1).padStart(3,'0')}.webp`}
-let filmStarted=false;function startFilm(){if(filmStarted)return;filmStarted=true;for(let k=0;k<4;k++)next()}
+let filmStarted=false;function startFilm(){if(filmStarted)return;filmStarted=true;loadStills();for(let k=0;k<4;k++)next()}
 function nearest(i){for(let d=0;d<N;d++){if(frames[i-d])return i-d;if(frames[i+d])return i+d}return -1}
-let lastOff=-1;function drawFrame(i){const j=nearest(i);const off=Math.round(cur*400);if(j<0||(j===lastI&&off===lastOff))return;lastI=j;lastOff=off;const im=frames[j],W=cv.width,H=cv.height;let s=Math.max(W/im.width,H/im.height)*(MOB?1:1.1);if(MOB&&H>W)s=Math.min(s,(W/im.width)*1.9);const w=im.width*s,h=im.height*s;cx.fillStyle='#05080f';cx.fillRect(0,0,W,H);cx.drawImage(im,(W-w)/2+(MOB&&H>W?0:W*(.045+.2*(1-clamp(cur/.24)))),MOB&&H>W?H*.06:(H-h)/2,w,h)}
+const STILLS=['dieline','box','shelf'],stills=[];function loadStills(){STILLS.forEach((n,k)=>{const im=new Image();im.decoding='async';im.onload=()=>{stills[k]=im;lastI=-1};im.src=`media/still-${n}${MOB?'-m':''}.webp`})}
+const stillOps=c=>[clamp(1-c/.05),clamp(1-Math.abs(c-.5)/.03),clamp((c-.94)/.05)];
+let lastOff=-1;function drawFrame(i){const j=nearest(i);const off=Math.round(cur*1000);if(j<0||(j===lastI&&off===lastOff))return;lastI=j;lastOff=off;const im=frames[j],W=cv.width,H=cv.height,port=MOB&&H>W;let s=Math.max(W/im.width,H/im.height);if(port)s=Math.min(s,(W/im.width)*1.9);else if(W/H>1.9)s=Math.max(H/im.height,W*.84/im.width);s*=1+.05*clamp((cur-.9)/.1);const w=im.width*s,h=im.height*s,x=port?(W-w)/2:(w<W?W-w:(W-w)/2+W*.16*(1-clamp(cur/.24))),y=port?H*.06:(H-h)/2;cx.fillStyle='#05080f';cx.fillRect(0,0,W,H);cx.imageSmoothingQuality='high';cx.drawImage(im,x,y,w,h);stillOps(cur).forEach((o,k)=>{if(o>0&&stills[k]){cx.globalAlpha=o;cx.drawImage(stills[k],x,y,w,h);cx.globalAlpha=1}})}
 const NAMES=['Concept','Dieline','3D assembly','On the shelf'];
 
 /* ---------- three.js carton ---------- */

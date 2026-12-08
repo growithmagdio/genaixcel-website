@@ -10,6 +10,7 @@ All made on Higgsfield (images: GPT Image 2.6, videos: Kling 3.0 pro, 5 s, no so
 | dieline.png | Flat ZEST dieline (start frame of clip 1, 3D carton panel textures) |
 | shelf.png | Full ZEST range on shelf (end frame of clip 2, gallery crops) |
 | ink.png | CMYK ink macro (About section) |
+| dieline-4k.png, box-4k.png, shelf-4k.png | 4K upscales (Higgsfield) the film settles on at its start, middle and end; web copies are `media/still-*.webp` |
 | label-lime.png, label-mango.png, label-berry.png | Flat can labels wrapped on the 3D can in the hero |
 | chips.png, sauce.png, tub.png, cone.png, pharma.png, care.png | Gallery cards |
 
@@ -24,8 +25,8 @@ All made on Higgsfield (images: GPT Image 2.6, videos: Kling 3.0 pro, 5 s, no so
 
 ## Rebuild the scroll frames
 ```
-ffmpeg -i video/hero-film-master-1920.mp4 -vf "fps=12,scale=1280:-2" -c:v libwebp -quality 72 ../media/f/d/%03d.webp
-ffmpeg -i video/hero-film-master-1920.mp4 -vf "fps=8,scale=960:-2"  -c:v libwebp -quality 68 ../media/f/m/%03d.webp
+ffmpeg -i video/clip1-dieline-to-carton.mp4 -i video/clip2-carton-to-shelf.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1[c];[c]fps=12,scale=1920:-2:flags=lanczos,unsharp=5:5:0.6:5:5:0.0[o]" -map "[o]" -c:v libwebp -quality 70 ../media/f/d/%03d.webp
+ffmpeg -i video/clip1-dieline-to-carton.mp4 -i video/clip2-carton-to-shelf.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1[c];[c]fps=8,scale=1280:-2:flags=lanczos,unsharp=5:5:0.5:5:5:0.0[o]" -map "[o]" -c:v libwebp -quality 66 ../media/f/m/%03d.webp
 ```
 If the frame count changes, update `N` in index.html (121 desktop / 81 mobile).
 
